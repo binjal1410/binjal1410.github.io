@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "title": "Teater Titik: Aksara Jurnalistik",
+    "date": "2026-05-20",
+    "location": "Auditorium Lantai 3",
+    "image": "assets/images/hero_theater.png",
+    "description": "Pertunjukan teater spektakuler yang mengangkat tema jurnalistik dalam balutan seni peran.",
+    "price_start": 25000,
+    "categories": [
+      { "name": "VIP", "price": 50000, "stock": 20 },
+      { "name": "Regular", "price": 25000, "stock": 50 }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Drama Musikal: Suara Kampus",
+    "date": "2026-06-15",
+    "location": "Theater Room A",
+    "image": "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&q=80&w=800",
+    "description": "Kolaborasi seni musik dan drama dari mahasiswa berprestasi.",
+    "price_start": 15000,
+    "categories": [
+      { "name": "Student", "price": 15000, "stock": 100 },
+      { "name": "Public", "price": 30000, "stock": 30 }
+    ]
+  }
+]

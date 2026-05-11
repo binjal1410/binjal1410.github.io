@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Sponsor | Ticketing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="antialiased">
+
+    <!-- Sidebar (Synced with Laravel) -->
+    <div class="sidebar">
+        <a href="index.html" class="brand-logo">CAMPUS EVENT</a>
+        
+        <nav style="display: flex; flex-direction: column; gap: 4px;">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-th-large"></i> Ringkasan Akun
+            </a>
+            
+            <a href="events.html" class="nav-item">
+                <i class="fas fa-calendar-alt"></i> Daftar Event
+            </a>
+
+            <a href="tickets.html" class="nav-item">
+                <i class="fas fa-ticket-alt"></i> Tiket & Sertifikat
+            </a>
+
+            <a href="feedback.html" class="nav-item">
+                <i class="fas fa-comment-dots"></i> Beri Feedback
+            </a>
+            
+            <a href="tenants.html" class="nav-item">
+                <i class="fas fa-store"></i> Daftar Tenant
+            </a>
+
+            <a href="sponsors.html" class="nav-item active">
+                <i class="fas fa-handshake"></i> Daftar Sponsor
+            </a>
+        </nav>
+
+        <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px;">
+            <a href="#" class="nav-item" style="background: #fee2e2; color: #ef4444;">
+                <i class="fas fa-sign-out-alt"></i> Keluar Akun
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content page-transition">
+        <div class="header-section">
+            <h2 class="header-title">Daftar Sponsor</h2>
+            <p class="header-subtitle">Partner kolaborasi yang mendukung kesuksesan setiap pertunjukan.</p>
+        </div>
+
+        <div class="space-y-12">
+            <!-- Platinum -->
+            <div>
+                <h3 class="text-xs font-black text-gray-400 uppercase tracking-widest mb-6 flex items-center gap-3">
+                    Platinum Partners <span class="h-[1px] flex-1 bg-gray-100"></span>
+                </h3>
+                <div id="platinum-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Data will be injected here -->
+                </div>
+            </div>
+
+            <!-- Gold -->
+            <div>
+                <h3 class="text-xs font-black text-gray-400 uppercase tracking-widest mb-6 flex items-center gap-3">
+                    Gold Partners <span class="h-[1px] flex-1 bg-gray-100"></span>
+                </h3>
+                <div id="gold-grid" class="grid grid-cols-2 md:grid-cols-6 gap-6">
+                    <!-- Data will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/mock-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const platinumGrid = document.getElementById('platinum-grid');
+            const goldGrid = document.getElementById('gold-grid');
+            
+            mockSponsors.forEach(sponsor => {
+                const card = `
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-500">
+                        <img src="${sponsor.logo}" class="max-h-12 w-auto object-contain">
+                    </div>
+                `;
+                if (sponsor.tier === 'Platinum') {
+                    platinumGrid.innerHTML += card;
+                } else {
+                    goldGrid.innerHTML += card;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

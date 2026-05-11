@@ -1,0 +1,24 @@
+[
+  {
+    "id": "TX-2026-001",
+    "event_id": 1,
+    "user": "Galih Hirpana",
+    "category": "VIP",
+    "quantity": 2,
+    "total": 100000,
+    "status": "success",
+    "date": "2026-05-01 14:30",
+    "ticket_code": "TCK-ABC-123"
+  },
+  {
+    "id": "TX-2026-002",
+    "event_id": 2,
+    "user": "Raqie Zawallo",
+    "category": "Student",
+    "quantity": 1,
+    "total": 15000,
+    "status": "pending",
+    "date": "2026-05-05 09:15",
+    "ticket_code": "-"
+  }
+]

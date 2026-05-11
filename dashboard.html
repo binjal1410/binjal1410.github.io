@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ringkasan Akun | Campus Event Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="bg-gray-50">
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" data-link="index.html" class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">T</div>
+                <span class="text-lg font-bold tracking-tight text-gray-900">Ticketing<span class="text-indigo-600">.</span></span>
+            </a>
+            <div class="flex items-center gap-4">
+                <span class="text-sm font-bold text-gray-900 hidden sm:block">Galih Hirpana</span>
+                <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold border-2 border-white shadow-sm">G</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-12">
+        <header class="mb-12">
+            <h1 class="text-3xl font-extrabold text-gray-900">Halo, Galih 👋</h1>
+            <p class="text-gray-500 mt-2">Selamat datang kembali! Berikut adalah daftar tiket dan riwayat transaksi Anda.</p>
+        </header>
+
+        <!-- Notification -->
+        <div id="success-alert" class="hidden mb-10 p-6 bg-emerald-50 border border-emerald-100 rounded-3xl flex items-center gap-4 animate-fade-in">
+            <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white text-xl">
+                <i class="fas fa-check"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-emerald-900">Pembayaran Berhasil!</h4>
+                <p class="text-emerald-700 text-sm">Tiket Anda telah dikirim ke email dan tersedia di daftar tiket di bawah.</p>
+            </div>
+        </div>
+
+        <!-- Boarding Pass Style Tickets -->
+        <section class="mb-16">
+            <h3 class="text-xl font-bold text-gray-900 mb-8 flex items-center gap-2">
+                <i class="fas fa-ticket-alt text-indigo-600"></i> Tiket Aktif
+            </h3>
+            
+            <div class="space-y-6">
+                <!-- Ticket Card -->
+                <div class="relative bg-white rounded-3xl border border-gray-100 shadow-xl shadow-gray-100 overflow-hidden flex flex-col md:flex-row animate-fade-in">
+                    <div class="md:w-1/3 bg-indigo-600 p-8 text-white flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-widest opacity-70">Category</span>
+                            <h4 class="text-2xl font-black">VIP TICKET</h4>
+                        </div>
+                        <div class="mt-8">
+                            <span class="text-[10px] uppercase font-bold tracking-widest opacity-70">Boarding Time</span>
+                            <p class="text-lg font-bold">18:30 WIB</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-grow p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-gray-900">Main Stage: The Great Gatsby</h3>
+                                <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt mr-1"></i> Auditorium Lantai 3</p>
+                            </div>
+                            <div class="bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full text-xs font-bold">TERKONFIRMASI</div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6 pt-6 border-t border-dashed border-gray-100">
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-gray-400">Nama Penonton</span>
+                                <p class="font-bold text-gray-900">Galih Hirpana</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-gray-400">Kode Tiket</span>
+                                <p class="font-bold text-gray-900 tracking-wider">TCK-ABC-123</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex gap-4">
+                            <a href="#" data-link="tickets.html" class="flex-grow bg-gray-900 text-white text-center py-3 rounded-xl font-bold hover:bg-black transition-all">
+                                Lihat QR Code
+                            </a>
+                            <button class="px-5 py-3 border border-gray-200 rounded-xl text-gray-400 hover:text-indigo-600 hover:border-indigo-600 transition-all">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative ticket circles -->
+                    <div class="absolute left-1/3 top-0 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-gray-50 rounded-full hidden md:block"></div>
+                    <div class="absolute left-1/3 bottom-0 -translate-x-1/2 translate-y-1/2 w-8 h-8 bg-gray-50 rounded-full hidden md:block"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Past Transactions -->
+        <section>
+            <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                <i class="fas fa-history text-gray-400"></i> Riwayat Transaksi
+            </h3>
+            <div class="bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50/50 text-[10px] uppercase font-bold text-gray-400">
+                        <tr>
+                            <th class="px-6 py-4">ID Transaksi</th>
+                            <th class="px-6 py-4">Event</th>
+                            <th class="px-6 py-4">Total</th>
+                            <th class="px-6 py-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 text-sm">
+                        <tr>
+                            <td class="px-6 py-4 font-bold text-gray-900">TX-2026-001</td>
+                            <td class="px-6 py-4 text-gray-600">Main Stage: The Great Gatsby</td>
+                            <td class="px-6 py-4 font-bold text-indigo-600">Rp 50.000</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-emerald-50 text-emerald-600 rounded text-xs font-bold uppercase">Success</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('status') === 'success') {
+            document.getElementById('success-alert').classList.remove('hidden');
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#6366f1', '#4f46e5', '#818cf8']
+            });
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/mock-data.js"></script>
+    <script src="assets/js/interactions.js"></script>
+    <script src="assets/js/router.js"></script>
+</body>
+</html>

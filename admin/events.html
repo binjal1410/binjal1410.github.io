@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Event | Ticketing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+    <!-- Mode Switcher -->
+    <a href="../index.html" class="switch-mode">
+        <div class="dot"></div>
+        <span class="text-xs font-bold text-white">Switch to User</span>
+        <i class="fas fa-user text-indigo-400 text-[10px]"></i>
+    </a>
+
+    <div class="sidebar">
+        <a href="index.html" class="brand-logo">
+            <i class="fas fa-university"></i> CAMPUS ADMIN
+        </a>
+        <nav style="display: flex; flex-direction: column; gap: 4px;">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="events.html" class="nav-item active">
+                <i class="fas fa-calendar-alt"></i> Kelola Event
+            </a>
+            <a href="transactions.html" class="nav-item">
+                <i class="fas fa-receipt"></i> Transaksi
+            </a>
+            <a href="certificates.html" class="nav-item">
+                <i class="fas fa-certificate"></i> Sertifikat
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-users"></i> Pengguna
+            </a>
+            <div style="height: 1px; background: var(--border-color); margin: 15px 0;"></div>
+            <a href="tenants.html" class="nav-item">
+                <i class="fas fa-store"></i> Kelola Tenant
+            </a>
+            <a href="sponsors.html" class="nav-item">
+                <i class="fas fa-handshake"></i> Kelola Sponsor
+            </a>
+        </nav>
+        <a href="../index.html" class="nav-item" style="margin-top: auto;">
+            <i class="fas fa-sign-out-alt"></i> Keluar
+        </a>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <div>
+                <h1 style="font-size: 1.8rem; font-weight: 800; letter-spacing: -1px;">Kelola Event</h1>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Kelola pertunjukan, jadwal, dan ketersediaan tiket.</p>
+            </div>
+            <button class="btn-primary" onclick="Swal.fire('Fitur Terbatas', 'Fungsi tambah event hanya tersedia di versi produksi.', 'info')">
+                <i class="fas fa-plus"></i> Tambah Event Baru
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="text-gray-400 text-[10px] uppercase font-bold border-b border-gray-100">
+                            <th class="pb-6 px-4">Event</th>
+                            <th class="pb-6 px-4">Tanggal</th>
+                            <th class="pb-6 px-4">Lokasi</th>
+                            <th class="pb-6 px-4">Status</th>
+                            <th class="pb-6 px-4 text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="event-table-body" class="divide-y divide-gray-50">
+                        <!-- Data will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/mock-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tbody = document.getElementById('event-table-body');
+            mockEvents.forEach(event => {
+                tbody.innerHTML += `
+                    <tr class="group hover:bg-gray-50/50 transition-all">
+                        <td class="py-6 px-4">
+                            <div class="flex items-center gap-4">
+                                <img src="${event.image}" class="w-12 h-12 rounded-xl object-cover shadow-sm">
+                                <div>
+                                    <p class="font-bold text-gray-900 text-sm">${event.title}</p>
+                                    <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Teater & Seni</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-6 px-4 text-sm font-medium text-gray-600">${event.date}</td>
+                        <td class="py-6 px-4 text-sm font-medium text-gray-600">${event.location}</td>
+                        <td class="py-6 px-4">
+                            <span class="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-[10px] font-black uppercase">Aktif</span>
+                        </td>
+                        <td class="py-6 px-4 text-right">
+                            <div class="flex justify-end gap-2">
+                                <button onclick="showEventDetail(${event.id})" class="p-2 bg-indigo-50 text-indigo-600 rounded-lg hover:bg-indigo-600 hover:text-white transition-all">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="p-2 bg-gray-50 text-gray-400 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition-all">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        });
+
+        function showEventDetail(id) {
+            const event = mockEvents.find(e => e.id === id);
+            Swal.fire({
+                title: event.title,
+                html: `
+                    <div class="text-left space-y-4">
+                        <img src="${event.image}" class="w-full rounded-2xl mb-4">
+                        <p class="text-sm text-gray-500">${event.description}</p>
+                    </div>
+                `,
+                showCloseButton: true,
+                showConfirmButton: false,
+                width: '600px'
+            });
+        }
+    </script>
+</body>
+</html>
+
